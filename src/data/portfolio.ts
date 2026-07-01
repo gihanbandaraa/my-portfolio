@@ -175,6 +175,18 @@ export const projects = [
     icon: ShoppingCart,
     accent: "pink",
   },
+  {
+    name: "Timothy Tours",
+    category: "Tourism Website",
+       summary:
+      "A travel and hospitality-focused website for presenting hotel services, travel content, and booking flows.",
+    impact:
+      "Helped improve online presence, credibility, and conversion for the hotel and travel business.",
+    tech: ["React", "Next.js", "Tailwind CSS", "SEO"],
+    url: "https://timothytours.com",
+    icon: ShoppingCart,
+    accent: "pink",
+  },
 ];
 
 export const contactChannels = [
