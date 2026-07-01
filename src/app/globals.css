@@ -52,6 +52,7 @@
 
 @layer components {
   .ambient-light {
+    display: none;
     pointer-events: none;
     position: fixed;
     z-index: 1;
@@ -63,7 +64,7 @@
 
   .ambient-light-one {
     left: -10rem;
-    top: 5rem;
+    top: 62rem;
     width: 28rem;
     height: 28rem;
     background: radial-gradient(circle, rgb(139 92 246 / 0.46), rgb(139 92 246 / 0.08) 48%, transparent 72%);
@@ -131,20 +132,11 @@
 
   .hero-wash {
     background:
-      radial-gradient(circle at 76% 16%, rgba(124, 58, 237, 0.18), transparent 28%),
-      radial-gradient(circle at 58% 38%, rgb(255 255 255 / 0.08), transparent 20rem),
       linear-gradient(90deg, rgba(7, 7, 10, 0.12), rgba(7, 7, 10, 0));
   }
 
   .hero-wash::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background:
-      linear-gradient(105deg, transparent 0 34%, rgb(255 255 255 / 0.08) 42%, transparent 54%),
-      radial-gradient(circle at 72% 28%, rgb(139 92 246 / 0.28), transparent 17rem);
-    mix-blend-mode: screen;
-    opacity: 0.7;
+    display: none;
   }
 
   .mountain-wash {
@@ -160,7 +152,7 @@
     line-height: 0.8;
     color: #8b5cf6;
     letter-spacing: -0.08em;
-    text-shadow: 0 0 12px rgb(255 255 255 / 0.22), 0 0 28px rgb(139 92 246 / 0.72), 0 0 54px rgb(139 92 246 / 0.36);
+    text-shadow: none;
   }
 
   nav a,
@@ -191,8 +183,7 @@
   .hero-copy .brush-title {
     text-shadow:
       0 8px 0 rgba(255, 255, 255, 0.045),
-      0 3px 28px rgb(0 0 0 / 0.88),
-      0 0 34px rgb(139 92 246 / 0.32);
+      0 3px 28px rgb(0 0 0 / 0.88);
   }
 
   .typewriter-title {
@@ -277,7 +268,7 @@
     font-weight: 900;
     line-height: 0.75;
     opacity: 0.48;
-    text-shadow: 0 0 38px rgb(139 92 246 / 0.38);
+    text-shadow: none;
   }
 
   .hero-swipe {
