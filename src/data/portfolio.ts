@@ -195,7 +195,14 @@ export const contactChannels = [
     response:
       "Available for full-stack software development, web platforms, APIs, and production application work.",
   },
-  { command: "open channel/email", response: "Gihanbandaraa@gmail.com" },
+  { command: "open channel/email", response: "hello@gihanbandara.com" },
+  { command: "open channel/phone", response: "+94 78 287 2802" },
+  { command: "open channel/whatsapp", response: "https://wa.me/94782872802" },
+  { command: "open social/linkedin", response: "https://www.linkedin.com/in/gihan-pasindu/" },
+  { command: "open social/github", response: "https://github.com/gihanbandaraa" },
+  { command: "open social/facebook", response: "https://www.facebook.com/gihan.bandara.397682" },
+  { command: "open social/instagram", response: "https://www.instagram.com/___gihan____/" },
+  { command: "open social/medium", response: "https://medium.com/@gihanbandara999" },
   { command: "sync location", response: "Badulla, Sri Lanka" },
   {
     command: "status",

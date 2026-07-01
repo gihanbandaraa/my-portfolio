@@ -17,10 +17,12 @@ import {
   GitBranch,
   Github,
   Hexagon,
+  Instagram,
   Leaf,
   Linkedin,
   Mail,
   Menu,
+  MessageCircle,
   MapPin,
   Network,
   Phone,
@@ -44,6 +46,37 @@ const navItems = [
 ];
 
 const resumeHref = "/Gihan%20Bandara%20-%20May.pdf";
+const emailHref = "mailto:hello@gihanbandara.com";
+const phoneHref = "tel:+94782872802";
+const whatsappHref = "https://wa.me/94782872802";
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/gihanbandaraa",
+    icon: Github,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/gihan-pasindu/",
+    icon: Linkedin,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/___gihan____/",
+    icon: Instagram,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/gihan.bandara.397682",
+    icon: ExternalLink,
+  },
+  {
+    label: "Medium",
+    href: "https://medium.com/@gihanbandara999",
+    icon: ExternalLink,
+  },
+];
 
 const stats = [
   { icon: Rocket, value: "3+", label: "Years Experience" },
@@ -235,22 +268,20 @@ export default function Home() {
                 Explore my work <ArrowRight size={16} />
               </a>
               <div className="flex items-center gap-4 text-violet-400">
+                {socialLinks.slice(0, 2).map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={link.label}
+                    className="hover:text-white"
+                  >
+                    <link.icon size={23} />
+                  </a>
+                ))}
                 <a
-                  href="https://github.com"
-                  aria-label="GitHub"
-                  className="hover:text-white"
-                >
-                  <Github size={23} />
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  aria-label="LinkedIn"
-                  className="hover:text-white"
-                >
-                  <Linkedin size={23} />
-                </a>
-                <a
-                  href="mailto:hello@gihanbandara.com"
+                  href={emailHref}
                   aria-label="Email"
                   className="hover:text-white"
                 >
@@ -479,20 +510,45 @@ export default function Home() {
           </MotionReveal>
           <MotionReveal as="div" delay={0.1} className="space-y-5 not-italic text-violet-200">
             <a
-              href="mailto:hello@gihanbandara.com"
+              href={emailHref}
               className="flex items-center gap-4 hover:text-white"
             >
               <Mail size={20} /> hello@gihanbandara.com
             </a>
             <a
-              href="tel:+94761234567"
+              href={phoneHref}
               className="flex items-center gap-4 hover:text-white"
             >
-              <Phone size={20} /> +94 76 123 4567
+              <Phone size={20} /> +94 78 287 2802
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 hover:text-white"
+            >
+              <MessageCircle size={20} /> WhatsApp
             </a>
             <p className="flex items-center gap-4">
               <MapPin size={20} /> Badulla, Sri Lanka
             </p>
+          </MotionReveal>
+          <MotionReveal as="div" delay={0.18} className="grid content-start gap-3">
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-12 items-center justify-between rounded border border-violet-500/35 bg-black/25 px-4 text-sm font-bold text-violet-200 transition hover:border-violet-400 hover:bg-violet-500/15 hover:text-white"
+              >
+                <span className="flex items-center gap-3">
+                  <link.icon size={18} />
+                  {link.label}
+                </span>
+                <ExternalLink size={15} />
+              </a>
+            ))}
           </MotionReveal>
         </div>
       </section>
@@ -507,9 +563,25 @@ export default function Home() {
             </p>
           </div>
           <div className="flex items-center gap-5 text-violet-400">
-            <Github size={22} />
-            <Linkedin size={22} />
-            <Mail size={22} />
+            {socialLinks.slice(0, 2).map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={link.label}
+                className="transition hover:text-white"
+              >
+                <link.icon size={22} />
+              </a>
+            ))}
+            <a
+              href={emailHref}
+              aria-label="Email"
+              className="transition hover:text-white"
+            >
+              <Mail size={22} />
+            </a>
           </div>
         </MotionReveal>
       </footer>

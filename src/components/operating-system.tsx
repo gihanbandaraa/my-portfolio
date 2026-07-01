@@ -335,7 +335,7 @@ function ContentSections({ activeProject, setActiveProject }: Readonly<ContentSe
               <p className="text-3xl font-semibold">Open a channel with a builder who likes hard problems.</p>
               <a
                 className="mt-6 inline-flex rounded-md border border-primary/60 px-4 py-3 font-mono text-sm text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                href="mailto:Gihanbandaraa@gmail.com"
+                href="mailto:hello@gihanbandara.com"
               >
                 transmit message
               </a>
