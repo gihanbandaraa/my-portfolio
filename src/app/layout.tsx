@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Bangers, Inter, JetBrains_Mono, Permanent_Marker, Rajdhani } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const street = Rajdhani({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-street", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const brush = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-brush", display: "swap" });
+const marker = Permanent_Marker({ subsets: ["latin"], weight: "400", variable: "--font-marker", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gihanbandara.dev"),
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Gihan Bandara"
   },
   description:
-    "A next-generation interactive portfolio for Gihan Bandara, a full stack software developer building web applications, REST APIs, and production software.",
+    "Gihan Bandara is a full-stack developer building fast, scalable, and beautiful web applications, SaaS products, REST APIs, and digital experiences.",
   authors: [{ name: "Gihan Bandara" }],
   keywords: [
     "Gihan Bandara",
@@ -24,12 +27,36 @@ export const metadata: Metadata = {
     "Full Stack Developer",
     "Sri Lanka Software Developer"
   ],
+  alternates: {
+    canonical: "/"
+  },
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg"
+  },
   openGraph: {
     title: "Gihan Bandara | Full Stack Software Developer",
-    description: "Explore GihanOS: a futuristic full-stack developer portfolio operating environment.",
+    description:
+      "Explore the portfolio of Gihan Bandara, a full-stack developer creating smooth digital products and production web applications.",
     url: "https://gihanbandara.dev",
-    siteName: "GihanOS",
-    type: "website"
+    siteName: "Gihan Bandara Portfolio",
+    images: [
+      {
+        url: "/portfolio/hero-gihan.png",
+        width: 1536,
+        height: 2304,
+        alt: "Gihan Bandara portfolio artwork"
+      }
+    ],
+    type: "website",
+    locale: "en_US"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gihan Bandara | Full Stack Software Developer",
+    description: "Fast, scalable, beautiful web experiences by Gihan Bandara.",
+    images: ["/portfolio/hero-gihan.png"]
   },
   robots: {
     index: true,
@@ -40,10 +67,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07080a" },
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" }
-  ]
+  themeColor: "#07070a"
 };
 
 export default function RootLayout({
@@ -53,7 +77,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${mono.variable}`}>
+      <body className={`${inter.variable} ${street.variable} ${mono.variable} ${brush.variable} ${marker.variable}`}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

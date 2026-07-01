@@ -159,7 +159,7 @@ export const projects = [
     impact:
       "Improved trust and discovery in a fragmented local broker ecosystem.",
     tech: ["React", "Node.js", "MongoDB", "REST APIs"],
-    url: "https://lankabroker.lk",
+    url: "https://lankabroker.com",
     icon: Network,
     accent: "rose",
   },
