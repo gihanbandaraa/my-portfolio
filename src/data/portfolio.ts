@@ -266,7 +266,7 @@ export const projects = [
 export const pricingPackages = [
   {
     name: "Landing Page",
-    price: "from $250",
+    price: "from LKR 8000",
     timeline: "3-5 days",
     summary: "A sharp one-page website for launches, services, campaigns, and personal brands.",
     features: [
@@ -278,7 +278,7 @@ export const pricingPackages = [
   },
   {
     name: "Business Website",
-    price: "from $500",
+    price: "from LKR 25000",
     timeline: "1-2 weeks",
     summary: "A polished multi-page website for companies that need credibility and conversion.",
     features: [
@@ -291,7 +291,7 @@ export const pricingPackages = [
   },
   {
     name: "E-commerce Site",
-    price: "from $900",
+    price: "from LKR 35000",
     timeline: "2-4 weeks",
     summary: "A product-selling website with catalog, cart, checkout, and payment gateway flows.",
     features: [
