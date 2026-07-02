@@ -1,146 +1,39 @@
 import Image from "next/image";
 import {
-  Atom,
   ArrowRight,
-  Binary,
-  Braces,
   BriefcaseBusiness,
-  Cloud,
-  Code2,
-  Container,
-  Coffee,
-  Cpu,
-  Database,
   Download,
   ExternalLink,
-  Flame,
-  GitBranch,
-  Github,
-  Hexagon,
-  Instagram,
-  Leaf,
-  Linkedin,
-  Mail,
+  GraduationCap,
   Menu,
-  MessageCircle,
   MapPin,
-  Network,
-  Phone,
-  Rocket,
-  Server,
-  Smile,
-  Terminal,
-  Wind,
 } from "lucide-react";
 import { HeroPaintTitle } from "@/components/hero-paint-title";
 import { MotionReveal } from "@/components/motion-reveal";
-import { projects as portfolioProjects, techStack } from "@/data/portfolio";
-
-const navItems = [
-  "Home",
-  "About",
-  "Experience",
-  "Projects",
-  "Skills",
-  "Contact",
-];
-
-const resumeHref = "/Gihan%20Bandara%20-%20May.pdf";
-const emailHref = "mailto:hello@gihanbandara.com";
-const phoneHref = "tel:+94782872802";
-const whatsappHref = "https://wa.me/94782872802";
-
-const socialLinks = [
-  {
-    label: "GitHub",
-    href: "https://github.com/gihanbandaraa",
-    icon: Github,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/gihan-pasindu/",
-    icon: Linkedin,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/___gihan____/",
-    icon: Instagram,
-  },
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/gihan.bandara.397682",
-    icon: ExternalLink,
-  },
-  {
-    label: "Medium",
-    href: "https://medium.com/@gihanbandara999",
-    icon: ExternalLink,
-  },
-];
-
-const stats = [
-  { icon: Rocket, value: "3+", label: "Years Experience" },
-  { icon: Code2, value: "20+", label: "Projects Completed" },
-  { icon: Coffee, value: "99+", label: "Cups of Coffee" },
-  { icon: Smile, value: "100%", label: "Commitment" },
-];
-
-const timeline = [
-  {
-    title: "Full Stack Software Engineer",
-    company: "NAXAG LLC",
-    date: "Feb 2025 - Present",
-    body: "Working on multiple SaaS products in the tourism and restaurant domain. Leading development of StayPilot, a booking engine for hotels.",
-  },
-  {
-    title: "Intern Full Stack Developer",
-    company: "NAXAG LLC",
-    date: "Jul 2024 - Feb 2025",
-    body: "Developed and maintained web applications using the MERN stack. Fixed bugs and improved performance.",
-  },
-  {
-    title: "Freelance Developer",
-    company: "Self Employed",
-    date: "2021 - Present",
-    body: "Building custom web applications and websites for clients around the world.",
-  },
-  {
-    title: "BSc (Hons) in Computing & Software Engineering",
-    company: "Cardiff Metropolitan University (CMU)",
-    date: "Graduated with First Class",
-    body: "Studied software engineering, system design, databases, web technologies, and production-ready application delivery.",
-  },
-];
-
-
-const stackIcons = {
-  React: Atom,
-  "Next.js": Hexagon,
-  "Node.js": Server,
-  "Express.js": Braces,
-  Go: Code2,
-  PostgreSQL: Database,
-  MySQL: Database,
-  MongoDB: Leaf,
-  Laravel: Flame,
-  Python: Binary,
-  Docker: Container,
-  AWS: Cloud,
-  Firebase: Flame,
-  "Tailwind CSS": Wind,
-  TypeScript: Code2,
-  Git: GitBranch,
-  "REST APIs": Network,
-};
+import {
+  contact,
+  contactChannels,
+  education,
+  navItems,
+  pricingPackages,
+  projects as portfolioProjects,
+  socialLinks,
+  stats,
+  techStack,
+  testimonials,
+  timeline,
+} from "@/data/portfolio";
 
 export default function Home() {
+  const EmailIcon = contactChannels[0].icon;
+
   return (
-    <main className="min-h-screen overflow-hidden bg-[#07070a] text-white">
+    <main className="min-h-screen overflow-hidden bg-background text-foreground">
       <div className="ambient-light ambient-light-one" />
       <div className="ambient-light ambient-light-two" />
       <div className="ambient-light ambient-light-three" />
       <div className="site-noise" />
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#07070a]/80 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-foreground/5 bg-background/80 backdrop-blur-xl">
         <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#home"
@@ -148,8 +41,8 @@ export default function Home() {
             aria-label="Gihan Bandara home"
           >
             <span className="brush-logo">GB</span>
-            <span className="text-sm font-semibold tracking-wide text-white">
-              Gihan <span className="text-violet-400">Bandara</span>
+            <span className="text-sm font-semibold tracking-wide text-foreground">
+              Gihan <span className="text-primary">Bandara</span>
             </span>
           </a>
           <div className="hidden items-center gap-8 lg:flex">
@@ -157,44 +50,49 @@ export default function Home() {
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                className="text-[11px] font-bold uppercase tracking-widest text-white/80 transition hover:text-violet-300"
+                className="text-[11px] font-bold uppercase tracking-widest text-foreground/80 transition hover:text-primary"
               >
                 {item}
               </a>
             ))}
           </div>
-          <input id="mobile-nav-toggle" type="checkbox" className="peer sr-only" aria-label="Toggle mobile navigation" />
+          <input
+            id="mobile-nav-toggle"
+            type="checkbox"
+            className="peer sr-only"
+            aria-label="Toggle mobile navigation"
+          />
           <a
-            href={resumeHref}
+            href={contact.resumeHref}
             target="_blank"
             rel="noreferrer"
-            className="hidden h-10 items-center gap-2 rounded border border-violet-500 px-4 text-[11px] font-bold uppercase tracking-widest text-violet-300 transition hover:bg-violet-500 hover:text-white sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded border border-primary px-4 text-[11px] font-bold uppercase tracking-widest text-primary transition hover:bg-primary hover:text-foreground sm:inline-flex"
           >
             Resume <Download size={14} />
           </a>
           <label
             htmlFor="mobile-nav-toggle"
-            className="mobile-menu-button inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-violet-500/70 text-violet-300 transition hover:bg-violet-500 hover:text-white lg:hidden"
+            className="mobile-menu-button inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-primary/70 text-primary transition hover:bg-primary hover:text-foreground lg:hidden"
             aria-label="Open mobile navigation"
           >
             <Menu size={20} />
           </label>
-          <div className="mobile-nav-panel absolute inset-x-4 top-[4.65rem] hidden border border-violet-500/30 bg-[#07070a]/95 p-4 shadow-2xl shadow-violet-950/40 backdrop-blur-xl peer-checked:block lg:hidden">
+          <div className="mobile-nav-panel absolute inset-x-4 top-[4.65rem] hidden border border-primary/30 bg-background/95 p-4 shadow-2xl shadow-primary/20 backdrop-blur-xl peer-checked:block lg:hidden">
             <div className="grid gap-2">
               {navItems.map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="rounded border border-white/5 px-4 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white/80 transition hover:border-violet-500/50 hover:bg-violet-500/10 hover:text-violet-200"
+                  className="rounded border border-foreground/5 px-4 py-3 text-xs font-bold uppercase tracking-[0.16em] text-foreground/80 transition hover:border-primary/50 hover:bg-primary/10 hover:text-primary-foreground"
                 >
                   {item}
                 </a>
               ))}
               <a
-                href={resumeHref}
+                href={contact.resumeHref}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-flex h-11 items-center justify-center gap-2 rounded border border-violet-500 px-4 text-[11px] font-bold uppercase tracking-widest text-violet-300 transition hover:bg-violet-500 hover:text-white"
+                className="mt-2 inline-flex h-11 items-center justify-center gap-2 rounded border border-primary px-4 text-[11px] font-bold uppercase tracking-widest text-primary transition hover:bg-primary hover:text-foreground"
               >
                 Resume <Download size={14} />
               </a>
@@ -216,8 +114,8 @@ export default function Home() {
             sizes="100vw"
             className="object-cover object-[62%_top] sm:object-[center_top]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/95 via-[#07070a]/48 to-[#07070a]/0" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#07070a]/30 via-transparent to-[#07070a]/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/48 to-background/0" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/50" />
         </div>
         <div className="hero-wash absolute inset-0 z-0" />
         <div className="hero-doodles pointer-events-none absolute inset-0 z-[1] hidden lg:block">
@@ -228,7 +126,7 @@ export default function Home() {
             <br />
             experiences
             <br />
-            that <span className="text-violet-400">matter</span>
+            that <span className="text-primary">matter</span>
           </p>
           <p className="hero-mini-copy absolute left-[44%] top-[30%] rotate-[-8deg]">
             Code.
@@ -246,28 +144,26 @@ export default function Home() {
             <br />
             APIs
           </p>
-          <div className="hero-crown absolute left-[62%] top-[3%]">GB</div>
-          <div className="hero-swipe absolute bottom-[17%] right-[4%]" />
         </div>
         <div className="relative z-10 mx-auto grid min-h-[calc(100vh-6rem)] w-full max-w-7xl items-center gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[0.86fr_1.14fr] lg:px-8">
           <MotionReveal className="max-w-xl hero-copy">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-violet-400">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-primary">
               Hey, I&apos;m
             </p>
             <HeroPaintTitle />
-            <p className="mt-7 text-base font-bold uppercase tracking-[0.22em] text-white">
+            <p className="mt-7 text-base font-bold uppercase tracking-[0.22em] text-foreground">
               Full-Stack <span className="font-normal">Developer</span>
             </p>
-            <p className="mt-6 max-w-sm text-base leading-7 text-zinc-300">
-              I build <strong className="text-white">fast</strong>, scalable and{" "}
-              <strong className="text-violet-400">beautiful</strong> web
-              experiences that solve real world problems.
+            <p className="mt-6 max-w-sm text-base leading-7 text-muted-foreground">
+              I build <strong className="text-foreground">fast</strong>,
+              scalable and <strong className="text-primary">beautiful</strong>{" "}
+              web experiences that solve real world problems.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="#projects" className="graffiti-button">
                 Explore my work <ArrowRight size={16} />
               </a>
-              <div className="flex items-center gap-4 text-violet-400">
+              <div className="flex items-center gap-4 text-primary">
                 {socialLinks.slice(0, 2).map((link) => (
                   <a
                     key={link.label}
@@ -275,17 +171,17 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={link.label}
-                    className="hover:text-white"
+                    className="hover:text-foreground"
                   >
                     <link.icon size={23} />
                   </a>
                 ))}
                 <a
-                  href={emailHref}
+                  href={contact.emailHref}
                   aria-label="Email"
-                  className="hover:text-white"
+                  className="hover:text-foreground"
                 >
-                  <Mail size={23} />
+                  <EmailIcon size={23} />
                 </a>
               </div>
             </div>
@@ -303,11 +199,11 @@ export default function Home() {
           <h2 className="section-title">
             Turning ideas into digital <span>solutions.</span>
           </h2>
-          <p className="mt-6 max-w-md text-sm leading-7 text-zinc-300">
+          <p className="mt-6 max-w-md text-sm leading-7 text-muted-foreground">
             I&apos;m a passionate Full-Stack Developer who loves turning ideas
             into scalable, user friendly digital solutions.
           </p>
-          <p className="mt-4 max-w-md text-sm leading-7 text-zinc-300">
+          <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">
             Clean code, thoughtful design and performance are at the core of
             everything I build.
           </p>
@@ -323,11 +219,13 @@ export default function Home() {
               delay={index * 0.08}
               className="grit-card min-h-40 items-center justify-center text-center"
             >
-              <stat.icon className="mx-auto text-violet-400" size={34} />
-              <strong className="mt-4 block text-3xl text-violet-400">
+              <stat.icon className="mx-auto text-primary" size={34} />
+              <strong className="mt-4 block text-3xl text-primary">
                 {stat.value}
               </strong>
-              <span className="mt-1 text-sm text-zinc-300">{stat.label}</span>
+              <span className="mt-1 text-sm text-muted-foreground">
+                {stat.label}
+              </span>
             </MotionReveal>
           ))}
         </div>
@@ -335,46 +233,79 @@ export default function Home() {
 
       <section
         id="experience"
-        className="image-section relative overflow-hidden border-y border-white/10"
+        className="image-section relative overflow-hidden border-y border-foreground/10"
       >
         <div className="absolute inset-0">
-          <Image
-            src="/portfolio/experience-mountain.png"
-            alt="Developer achievement mountain artwork"
-            fill
-            sizes="100vw"
-            className="object-cover object-[62%_center]"
-          />
-          <div className="absolute inset-0 bg-[#07070a]/62" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/92 via-[#07070a]/62 to-[#07070a]/20" />
+          <div className="absolute inset-0 bg-background/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-background/20" />
         </div>
-        <div className="section-shell relative z-10 grid gap-10 lg:grid-cols-[1fr_0.9fr]">
+        <div className="section-shell relative z-10 max-w-[92rem]">
           <MotionReveal>
             <p className="section-kicker">Experience & Education</p>
-            <div className="mt-8 space-y-8 border-l border-violet-500/70 pl-7">
-              {timeline.map((item, index) => (
-                <MotionReveal key={item.title} as="article" delay={index * 0.08} className="relative">
-                  <span className="absolute -left-[35px] top-1 h-4 w-4 rounded-full bg-violet-500 shadow-[0_0_22px_rgba(139,92,246,0.95)]" />
-                  <BriefcaseBusiness
-                    className="mb-2 text-violet-400"
-                    size={22}
-                  />
-                  <h3 className="text-sm font-bold text-violet-300">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-bold text-white">
-                    {item.company} <span className="mx-2 text-zinc-500">|</span>{" "}
-                    <span className="font-normal text-zinc-300">
-                      {item.date}
-                    </span>
-                  </p>
-                  <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-200">
-                    {item.body}
-                  </p>
-                </MotionReveal>
-              ))}
-            </div>
           </MotionReveal>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
+            <MotionReveal className="resume-column">
+              <div className="resume-column__head">
+                <BriefcaseBusiness className="text-primary" size={22} />
+                <h3>Work Experience</h3>
+              </div>
+              <div className="mt-5 space-y-5">
+                {timeline.map((item, index) => (
+                  <MotionReveal
+                    key={item.title}
+                    as="article"
+                    delay={index * 0.08}
+                    className="resume-card"
+                  >
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <h4 className="text-base font-bold text-primary">
+                          {item.title}
+                        </h4>
+                        <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-foreground/90">
+                          {item.company}
+                        </p>
+                      </div>
+                      <span className="resume-pill">{item.date}</span>
+                    </div>
+                    <ul className="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
+                      {item.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </MotionReveal>
+                ))}
+              </div>
+            </MotionReveal>
+            <MotionReveal className="resume-column" delay={0.12}>
+              <div className="resume-column__head">
+                <GraduationCap className="text-primary" size={23} />
+                <h3>Education</h3>
+              </div>
+              <div className="mt-5 space-y-5">
+                {education.map((item, index) => (
+                  <MotionReveal
+                    key={item.title}
+                    as="article"
+                    delay={index * 0.08}
+                    className="resume-card resume-card--education"
+                  >
+                    <span className="resume-pill">{item.result}</span>
+                    <h4 className="mt-4 text-base font-bold text-primary">
+                      {item.title}
+                    </h4>
+                    <p className="mt-3 text-sm font-semibold text-foreground">
+                      {item.institution}
+                    </p>
+                    <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                      <MapPin size={15} />
+                      {item.location}
+                    </p>
+                  </MotionReveal>
+                ))}
+              </div>
+            </MotionReveal>
+          </div>
         </div>
       </section>
 
@@ -396,7 +327,7 @@ export default function Home() {
                 delay={(portfolioProjects.indexOf(project) % 3) * 0.08}
                 className="grit-card project-card group"
               >
-                <div className="project-preview relative mb-5 h-64 overflow-hidden rounded border border-white/10 bg-zinc-950">
+                <div className="project-preview relative mb-5 h-64 overflow-hidden rounded border border-foreground/10 bg-muted">
                   <iframe
                     src={project.url}
                     title={`${project.name} live website preview`}
@@ -404,8 +335,8 @@ export default function Home() {
                     sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
                     className="absolute left-0 top-0 h-[900px] w-[1440px] origin-top-left scale-[0.28] border-0 opacity-80 transition duration-500 group-hover:scale-[0.29] group-hover:opacity-95 sm:scale-[0.34] sm:group-hover:scale-[0.35] md:scale-[0.27] md:group-hover:scale-[0.28] xl:scale-[0.34] xl:group-hover:scale-[0.35]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                  <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded border border-violet-500/50 bg-black/45 text-violet-300 backdrop-blur">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[rgb(var(--theme-black-rgb)/0.85)] via-[rgb(var(--theme-black-rgb)/0.2)] to-transparent" />
+                  <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded border border-primary/50 bg-[rgb(var(--theme-black-rgb)/0.45)] text-primary backdrop-blur">
                     <ProjectIcon size={23} />
                   </div>
                   <a
@@ -413,37 +344,37 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Open ${project.name}`}
-                    className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded border border-violet-500/50 bg-black/45 text-violet-300 transition hover:bg-violet-500 hover:text-white"
+                    className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded border border-primary/50 bg-[rgb(var(--theme-black-rgb)/0.45)] text-primary transition hover:bg-primary hover:text-foreground"
                   >
                     <ExternalLink size={19} />
                   </a>
-                  <span className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] truncate text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-300">
+                  <span className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] truncate text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
                     {new URL(project.url).hostname}
                   </span>
                 </div>
                 <div className="flex items-start gap-3">
                   <ProjectIcon
-                    className="mt-1 shrink-0 text-violet-300"
+                    className="mt-1 shrink-0 text-primary"
                     size={22}
                   />
                   <div>
                     <h3 className="text-xl font-bold">{project.name}</h3>
-                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-violet-300">
+                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-primary">
                       {project.category}
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 min-h-16 text-sm leading-6 text-zinc-300">
+                <p className="mt-4 min-h-16 text-sm leading-6 text-muted-foreground">
                   {project.summary}
                 </p>
-                <p className="mt-3 border-l border-violet-500/50 pl-3 text-xs leading-5 text-zinc-400">
+                <p className="mt-3 border-l border-primary/50 pl-3 text-xs leading-5 text-muted-foreground/80">
                   {project.impact}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-violet-500/60 px-3 py-1 text-xs text-violet-300"
+                      className="rounded border border-primary/60 px-3 py-1 text-xs text-primary"
                     >
                       {tech}
                     </span>
@@ -455,25 +386,76 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" className="border-y border-white/10 py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="pricing" className="section-shell max-w-[96rem]">
+        <MotionReveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="section-kicker">Project Pricing</p>
+            <h2 className="section-title">
+              Clear starting points for <span>common builds.</span>
+            </h2>
+          </div>
+          <a href="#contact" className="graffiti-button">
+            Request a quote <ArrowRight size={16} />
+          </a>
+        </MotionReveal>
+        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {pricingPackages.map((item, index) => (
+            <MotionReveal
+              key={item.name}
+              as="article"
+              delay={index * 0.06}
+              className={`pricing-card ${item.featured ? "pricing-card--featured" : ""}`}
+            >
+              {item.featured ? <span className="pricing-card__badge">popular</span> : null}
+              <h3 className="text-xl font-bold text-primary">{item.name}</h3>
+              <p className="mt-3 text-3xl font-black text-foreground">{item.price}</p>
+              <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                {item.timeline}
+              </p>
+              <p className="mt-5 min-h-20 text-sm leading-6 text-muted-foreground">
+                {item.summary}
+              </p>
+              <ul className="mt-5 grid gap-2 text-sm text-foreground/85">
+                {item.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </MotionReveal>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="skills"
+        className="relative overflow-hidden border-y border-foreground/10 py-10"
+      >
+        <div className="skill-orbit-field" aria-hidden="true">
+          <span className="skill-orbit skill-orbit--outer" />
+          <span className="skill-orbit skill-orbit--middle" />
+          <span className="skill-orbit skill-orbit--inner" />
+          <span className="skill-orbit-core" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal>
             <p className="section-kicker">My Tech Stack</p>
           </MotionReveal>
-          <div className="mt-7 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-8">
+          <div className="skill-grid mt-7 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-8">
             {techStack.map((skill) => {
-              const SkillIcon =
-                stackIcons[skill.name as keyof typeof stackIcons] ?? Code2;
+              const SkillIcon = skill.icon;
 
               return (
-                <MotionReveal key={skill.name} delay={(techStack.indexOf(skill) % 8) * 0.035} className="tech-tile text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm border border-violet-500/40 bg-violet-500/10 text-violet-300">
+                <MotionReveal
+                  key={skill.name}
+                  delay={(techStack.indexOf(skill) % 8) * 0.035}
+                  className="tech-tile text-center"
+                >
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm border border-primary/40 bg-primary/10 text-primary">
                     <SkillIcon size={25} />
                   </div>
-                  <p className="mt-2 text-[11px] font-semibold text-zinc-200">
+                  <p className="mt-2 text-[11px] font-semibold text-foreground/85">
                     {skill.name}
                   </p>
-                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-zinc-500">
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-muted-foreground/60">
                     {skill.orbit}
                   </p>
                 </MotionReveal>
@@ -483,86 +465,133 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section-shell max-w-[96rem]">
+        <MotionReveal>
+          <p className="section-kicker">Testimonials</p>
+          <h2 className="section-title">
+            Notes from people I&apos;ve <span>built with.</span>
+          </h2>
+        </MotionReveal>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {testimonials.map((item, index) => (
+            <MotionReveal
+              key={item.name}
+              as="article"
+              delay={index * 0.08}
+              className="testimonial-card"
+            >
+              <p className="text-base leading-7 text-foreground/90">
+                &ldquo;{item.quote}&rdquo;
+              </p>
+              <div className="mt-6 border-t border-primary/20 pt-4">
+                <p className="font-bold text-primary">{item.name}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{item.role}</p>
+              </div>
+            </MotionReveal>
+          ))}
+        </div>
+      </section>
+
       <section
         id="contact"
-        className="image-section relative overflow-hidden border-t border-white/10"
+        className="image-section relative overflow-hidden border-t border-foreground/10"
       >
         <div className="absolute inset-0">
-          <Image
-            src="/portfolio/contact-board.png"
-            alt="Graffiti contact signboard artwork"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-[#07070a]/66" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/90 via-[#07070a]/68 to-[#07070a]/24" />
+          <div className="absolute inset-0 bg-background/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/70 to-background/25" />
         </div>
-        <div className="section-shell relative z-10 grid gap-10 lg:grid-cols-[0.85fr_0.9fr_0.75fr]">
-          <MotionReveal>
+        <div className="section-shell relative z-10 grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+          <MotionReveal className="flex min-h-[30rem] flex-col">
             <p className="section-kicker">Let&apos;s Connect</p>
             <h2 className="section-title">
               Have a project in mind or just want to <span>say hi?</span>
             </h2>
-            <p className="mt-6 text-sm text-zinc-200">
+            <p className="mt-6 text-sm text-foreground/85">
               I&apos;d love to hear from you.
             </p>
+
+            <div className="mt-8 grid gap-4 text-sm font-semibold text-primary-foreground">
+              {contactChannels.map((channel) => {
+                const ChannelIcon = channel.icon;
+
+                return (
+                  <a
+                    key={channel.label}
+                    href={channel.href}
+                    target={channel.external ? "_blank" : undefined}
+                    rel={channel.external ? "noreferrer" : undefined}
+                    className="flex items-center gap-4 hover:text-foreground"
+                  >
+                    <ChannelIcon size={20} /> {channel.value}
+                  </a>
+                );
+              })}
+              <p className="flex items-center gap-4">
+                <MapPin size={20} /> {contact.location}
+              </p>
+            </div>
+
+            <div className="contact-socials mt-auto pt-10">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={link.label}
+                  title={link.label}
+                >
+                  <link.icon size={19} />
+                </a>
+              ))}
+            </div>
           </MotionReveal>
-          <MotionReveal as="div" delay={0.1} className="space-y-5 not-italic text-violet-200">
-            <a
-              href={emailHref}
-              className="flex items-center gap-4 hover:text-white"
+          <MotionReveal
+            delay={0.18}
+            className="contact-form-wrap"
+          >
+            <form
+              className="contact-form"
+              action={contact.emailHref}
+              method="post"
+              encType="text/plain"
             >
-              <Mail size={20} /> hello@gihanbandara.com
-            </a>
-            <a
-              href={phoneHref}
-              className="flex items-center gap-4 hover:text-white"
-            >
-              <Phone size={20} /> +94 78 287 2802
-            </a>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-4 hover:text-white"
-            >
-              <MessageCircle size={20} /> WhatsApp
-            </a>
-            <p className="flex items-center gap-4">
-              <MapPin size={20} /> Badulla, Sri Lanka
-            </p>
-          </MotionReveal>
-          <MotionReveal as="div" delay={0.18} className="grid content-start gap-3">
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="flex min-h-12 items-center justify-between rounded border border-violet-500/35 bg-black/25 px-4 text-sm font-bold text-violet-200 transition hover:border-violet-400 hover:bg-violet-500/15 hover:text-white"
-              >
-                <span className="flex items-center gap-3">
-                  <link.icon size={18} />
-                  {link.label}
-                </span>
-                <ExternalLink size={15} />
-              </a>
-            ))}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label>
+                  <span>Name</span>
+                  <input name="name" type="text" required placeholder="Your name" />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input name="email" type="email" required placeholder="you@example.com" />
+                </label>
+              </div>
+              <label>
+                <span>Subject</span>
+                <input name="subject" type="text" required placeholder="Project / collaboration / hello" />
+              </label>
+              <label>
+                <span>Message</span>
+                <textarea name="message" required rows={7} placeholder="Tell me what you want to build..." />
+              </label>
+              <button className="graffiti-button w-fit" type="submit">
+                Send message <ArrowRight size={16} />
+              </button>
+            </form>
           </MotionReveal>
         </div>
       </section>
 
-      <footer className="border-t border-white/10">
+      <footer className="border-t border-foreground/10">
         <MotionReveal className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
             <span className="brush-logo">GB</span>
-            <p className="text-sm text-zinc-500">
-              (c) 2026 <span className="text-violet-400">Gihan Bandara.</span>{" "}
-              All rights reserved.
+            <p className="text-sm text-muted-foreground/60">
+              (c) 2026 <span className="text-primary">Gihan Bandara.</span> All
+              rights reserved.
             </p>
           </div>
-          <div className="flex items-center gap-5 text-violet-400">
+          <div className="flex items-center gap-5 text-primary">
             {socialLinks.slice(0, 2).map((link) => (
               <a
                 key={link.label}
@@ -570,17 +599,17 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={link.label}
-                className="transition hover:text-white"
+                className="transition hover:text-foreground"
               >
                 <link.icon size={22} />
               </a>
             ))}
             <a
-              href={emailHref}
+              href={contact.emailHref}
               aria-label="Email"
-              className="transition hover:text-white"
+              className="transition hover:text-foreground"
             >
-              <Mail size={22} />
+              <EmailIcon size={22} />
             </a>
           </div>
         </MotionReveal>

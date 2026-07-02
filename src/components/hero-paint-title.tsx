@@ -40,12 +40,12 @@ export function HeroPaintTitle() {
 
   return (
     <motion.h1
-      className="brush-title typewriter-title text-[clamp(4rem,21vw,9rem)] leading-[0.72] text-white"
+      className="brush-title typewriter-title text-[clamp(4rem,21vw,9rem)] leading-[0.72] text-foreground"
       initial="hidden"
       whileInView="show"
       viewport={{ amount: 0.75, once: false }}
     >
-      <span className="typewriter-line text-white">
+      <span className="typewriter-line text-foreground">
         {firstLetters.map((letter, index) => (
           <motion.span
             key={`${letter}-${index}`}
@@ -57,7 +57,7 @@ export function HeroPaintTitle() {
           </motion.span>
         ))}
       </span>
-      <span className="typewriter-line text-violet-500">
+      <span className="typewriter-line text-primary">
         {lastLetters.map((letter, index) => (
           <motion.span
             key={`${letter}-${index}`}

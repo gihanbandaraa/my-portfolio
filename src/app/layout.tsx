@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bangers, Inter, JetBrains_Mono, Permanent_Marker, Rajdhani } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { siteTheme, themeCssVariables } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07070a"
+  themeColor: siteTheme.colors.background.hex
 };
 
 export default function RootLayout({
@@ -77,7 +78,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${street.variable} ${mono.variable} ${brush.variable} ${marker.variable}`}>
+      <body
+        className={`${inter.variable} ${street.variable} ${mono.variable} ${brush.variable} ${marker.variable}`}
+        style={themeCssVariables}
+      >
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
