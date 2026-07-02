@@ -107,44 +107,25 @@ export default function Home() {
       >
         <div className="absolute inset-0 z-0 opacity-95">
           <Image
-            src="/portfolio/hero-gihan.png"
-            alt="Gihan Bandara graffiti style portrait reference"
+            src="/portfolio/hero-bg-mobile.png"
+            alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[62%_top] sm:object-[center_top]"
+            className="object-cover object-[58%_top] md:hidden"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/48 to-background/0" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/50" />
+          <Image
+            src="/portfolio/hero-bg-desktop.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hidden object-contain object-right-top opacity-90 md:block"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background))_0%,hsl(var(--background)/0.9)_32%,hsl(var(--background)/0.58)_58%,hsl(var(--background)/0.16)_100%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/36 via-transparent to-background/62" />
         </div>
         <div className="hero-wash absolute inset-0 z-0" />
-        <div className="hero-doodles pointer-events-none absolute inset-0 z-[1] hidden lg:block">
-          <p className="scribble hero-note absolute right-[5%] top-[18%] rotate-[-6deg] text-right">
-            Building
-            <br />
-            digital
-            <br />
-            experiences
-            <br />
-            that <span className="text-primary">matter</span>
-          </p>
-          <p className="hero-mini-copy absolute left-[44%] top-[30%] rotate-[-8deg]">
-            Code.
-            <br />
-            Create.
-            <br />
-            Solve.
-            <br />
-            Repeat.
-          </p>
-          <p className="hero-mini-copy absolute right-[13%] bottom-[16%] rotate-[5deg]">
-            MERN
-            <br />
-            Next.js
-            <br />
-            APIs
-          </p>
-        </div>
         <div className="relative z-10 mx-auto grid min-h-[calc(100vh-6rem)] w-full max-w-7xl items-center gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[0.86fr_1.14fr] lg:px-8">
           <MotionReveal className="max-w-xl hero-copy">
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-primary">
