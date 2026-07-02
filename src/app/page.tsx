@@ -127,7 +127,7 @@ export default function Home() {
         </div>
         <div className="hero-wash absolute inset-0 z-0" />
         <div className="relative z-10 mx-auto grid min-h-[calc(100vh-6rem)] w-full max-w-7xl items-center gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[0.86fr_1.14fr] lg:px-8">
-          <MotionReveal className="max-w-xl hero-copy">
+          <MotionReveal className="max-w-xl hero-copy" pattern="slide-right">
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-primary">
               Hey, I&apos;m
             </p>
@@ -175,7 +175,7 @@ export default function Home() {
         id="about"
         className="section-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]"
       >
-        <MotionReveal>
+        <MotionReveal pattern="slide-right">
           <p className="section-kicker">About Me</p>
           <h2 className="section-title">
             Turning ideas into digital <span>solutions.</span>
@@ -198,6 +198,7 @@ export default function Home() {
               key={stat.label}
               as="article"
               delay={index * 0.08}
+              pattern="scale"
               className="grit-card min-h-40 items-center justify-center text-center"
             >
               <stat.icon className="mx-auto text-primary" size={34} />
@@ -221,11 +222,11 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-background/20" />
         </div>
         <div className="section-shell relative z-10 max-w-[92rem]">
-          <MotionReveal>
+          <MotionReveal pattern="fade">
             <p className="section-kicker">Experience & Education</p>
           </MotionReveal>
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
-            <MotionReveal className="resume-column">
+            <MotionReveal className="resume-column" pattern="slide-right">
               <div className="resume-column__head">
                 <BriefcaseBusiness className="text-primary" size={22} />
                 <h3>Work Experience</h3>
@@ -236,6 +237,7 @@ export default function Home() {
                     key={item.title}
                     as="article"
                     delay={index * 0.08}
+                    pattern="tilt"
                     className="resume-card"
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -258,7 +260,7 @@ export default function Home() {
                 ))}
               </div>
             </MotionReveal>
-            <MotionReveal className="resume-column" delay={0.12}>
+            <MotionReveal className="resume-column" delay={0.12} pattern="slide-left">
               <div className="resume-column__head">
                 <GraduationCap className="text-primary" size={23} />
                 <h3>Education</h3>
@@ -269,6 +271,7 @@ export default function Home() {
                     key={item.title}
                     as="article"
                     delay={index * 0.08}
+                    pattern="tilt"
                     className="resume-card resume-card--education"
                   >
                     <span className="resume-pill">{item.result}</span>
@@ -291,7 +294,7 @@ export default function Home() {
       </section>
 
       <section id="projects" className="section-shell max-w-[96rem]">
-        <MotionReveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <MotionReveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" pattern="drop">
           <p className="section-kicker">Featured Projects</p>
           <a href="#contact" className="graffiti-button">
             View all projects <ArrowRight size={16} />
@@ -306,6 +309,7 @@ export default function Home() {
                 key={project.name}
                 as="article"
                 delay={(portfolioProjects.indexOf(project) % 3) * 0.08}
+                pattern="scale"
                 className="grit-card project-card group"
               >
                 <div className="project-preview relative mb-5 h-64 overflow-hidden rounded border border-foreground/10 bg-muted">
@@ -368,7 +372,7 @@ export default function Home() {
       </section>
 
       <section id="pricing" className="section-shell max-w-[96rem]">
-        <MotionReveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <MotionReveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" pattern="slide-right">
           <div>
             <p className="section-kicker">Project Pricing</p>
             <h2 className="section-title">
@@ -385,6 +389,7 @@ export default function Home() {
               key={item.name}
               as="article"
               delay={index * 0.06}
+              pattern={item.featured ? "scale" : "tilt"}
               className={`pricing-card ${item.featured ? "pricing-card--featured" : ""}`}
             >
               {item.featured ? <span className="pricing-card__badge">popular</span> : null}
@@ -417,7 +422,7 @@ export default function Home() {
           <span className="skill-orbit-core" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <MotionReveal>
+          <MotionReveal pattern="fade">
             <p className="section-kicker">My Tech Stack</p>
           </MotionReveal>
           <div className="skill-grid mt-7 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-8">
@@ -428,6 +433,7 @@ export default function Home() {
                 <MotionReveal
                   key={skill.name}
                   delay={(techStack.indexOf(skill) % 8) * 0.035}
+                  pattern="scale"
                   className="tech-tile text-center"
                 >
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm border border-primary/40 bg-primary/10 text-primary">
@@ -447,7 +453,7 @@ export default function Home() {
       </section>
 
       <section className="section-shell max-w-[96rem]">
-        <MotionReveal>
+        <MotionReveal pattern="slide-right">
           <p className="section-kicker">Testimonials</p>
           <h2 className="section-title">
             Notes from people I&apos;ve <span>built with.</span>
@@ -459,6 +465,7 @@ export default function Home() {
               key={item.name}
               as="article"
               delay={index * 0.08}
+              pattern="slide-left"
               className="testimonial-card"
             >
               <p className="text-base leading-7 text-foreground/90">
@@ -482,7 +489,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/70 to-background/25" />
         </div>
         <div className="section-shell relative z-10 grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-          <MotionReveal className="flex min-h-[30rem] flex-col">
+          <MotionReveal className="flex min-h-[30rem] flex-col" pattern="slide-right">
             <p className="section-kicker">Let&apos;s Connect</p>
             <h2 className="section-title">
               Have a project in mind or just want to <span>say hi?</span>
@@ -529,6 +536,7 @@ export default function Home() {
           </MotionReveal>
           <MotionReveal
             delay={0.18}
+            pattern="slide-left"
             className="contact-form-wrap"
           >
             <form
@@ -564,13 +572,18 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-foreground/10">
-        <MotionReveal className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6">
+        <MotionReveal className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8" pattern="fade">
+          <div className="flex items-center gap-5">
             <span className="brush-logo">GB</span>
-            <p className="text-sm text-muted-foreground/60">
-              (c) 2026 <span className="text-primary">Gihan Bandara.</span> All
-              rights reserved.
-            </p>
+            <div className="grid gap-1 text-sm text-muted-foreground/60">
+              <p>
+                &copy; 2026 <span className="text-primary">Gihan Bandara.</span>{" "}
+                All rights reserved.
+              </p>
+              <p>
+                Created by <span className="text-foreground">Gihan Bandara</span>.
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-5 text-primary">
             {socialLinks.slice(0, 2).map((link) => (
