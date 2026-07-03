@@ -11,7 +11,7 @@ const brush = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-bru
 const marker = Permanent_Marker({ subsets: ["latin"], weight: "400", variable: "--font-marker", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gihanbandara.dev"),
+  metadataBase: new URL("https://gihanbandara.com"),
   title: {
     default: "Gihan Bandara | Full Stack Software Developer",
     template: "%s | Gihan Bandara"
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Gihan Bandara | Full Stack Software Developer",
     description:
       "Explore the portfolio of Gihan Bandara, a full-stack developer creating smooth digital products and production web applications.",
-    url: "https://gihanbandara.dev",
+    url: "https://gihanbandara.com",
     siteName: "Gihan Bandara Portfolio",
     images: [
       {
@@ -74,6 +74,40 @@ export const viewport: Viewport = {
   themeColor: siteTheme.colors.background.hex
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://gihanbandara.com/#person",
+      name: "Gihan Bandara",
+      url: "https://gihanbandara.com",
+      image: "https://gihanbandara.com/portfolio/hero-gihan.png",
+      jobTitle: "Full Stack Software Developer",
+      email: "mailto:hello@gihanbandara.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Badulla",
+        addressCountry: "LK"
+      },
+      sameAs: [
+        "https://github.com/gihanbandaraa",
+        "https://www.linkedin.com/in/gihan-pasindu/",
+        "https://www.instagram.com/___gihan____/",
+        "https://www.facebook.com/gihan.bandara.397682",
+        "https://medium.com/@gihanbandara999"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gihanbandara.com/#website",
+      url: "https://gihanbandara.com",
+      name: "Gihan Bandara Portfolio",
+      publisher: { "@id": "https://gihanbandara.com/#person" }
+    }
+  ]
+};
+
 export default function RootLayout({
   children
 }: Readonly<{
@@ -85,6 +119,10 @@ export default function RootLayout({
         className={`${inter.variable} ${street.variable} ${mono.variable} ${brush.variable} ${marker.variable}`}
         style={themeCssVariables}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

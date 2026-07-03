@@ -105,22 +105,17 @@ export default function Home() {
         className="relative isolate min-h-screen overflow-hidden pt-24"
       >
         <div className="absolute inset-0 z-0 opacity-95">
-          <Image
-            src="/portfolio/hero-bg-mobile.png"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[58%_top] md:hidden"
-          />
-          <Image
-            src="/portfolio/hero-bg-desktop.png"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="hidden object-contain object-right-top md:block"
-          />
+          <picture>
+            <source media="(min-width: 768px)" srcSet="/portfolio/hero-bg-desktop.png" />
+            <img
+              src="/portfolio/hero-bg-mobile.png"
+              alt=""
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-[58%_top] md:object-contain md:object-right-top"
+            />
+          </picture>
         </div>
         <div className="hero-wash absolute inset-0 z-0" />
         <div className="relative z-10 mx-auto grid min-h-[calc(100vh-6rem)] w-full max-w-7xl items-center gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[0.86fr_1.14fr] lg:px-8">
@@ -317,12 +312,13 @@ export default function Home() {
                 className="grit-card project-card group"
               >
                 <div className="project-preview relative mb-5 h-64 overflow-hidden rounded border border-foreground/10 bg-muted">
-                  <iframe
-                    src={project.url}
-                    title={`${project.name} live website preview`}
+                  <Image
+                    src={project.image}
+                    alt={`${project.name} website preview`}
+                    fill
                     loading="lazy"
-                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                    className="absolute left-0 top-0 h-[900px] w-[1440px] origin-top-left scale-[0.28] border-0 opacity-80 transition duration-500 group-hover:scale-[0.29] group-hover:opacity-95 sm:scale-[0.34] sm:group-hover:scale-[0.35] md:scale-[0.27] md:group-hover:scale-[0.28] xl:scale-[0.34] xl:group-hover:scale-[0.35]"
+                    sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw"
+                    className="object-cover object-top opacity-90 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[rgb(var(--theme-black-rgb)/0.85)] via-[rgb(var(--theme-black-rgb)/0.2)] to-transparent" />
                   <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded border border-primary/50 bg-[rgb(var(--theme-black-rgb)/0.45)] text-primary backdrop-blur">
