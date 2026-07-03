@@ -166,7 +166,7 @@ export const education = [
     title: "Bachelor of Science with Honours in Software Engineering",
     institution: "Cardiff Metropolitan University",
     location: "Cardiff, Wales, United Kingdom",
-    result: "Second Class Upper Division",
+    result: "",
   },
   {
     title: "Higher Diploma in Software Engineering",

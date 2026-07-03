@@ -120,10 +120,9 @@ export default function Home() {
             fill
             priority
             sizes="100vw"
-            className="hidden object-contain object-right-top opacity-90 md:block"
+            className="hidden object-contain object-right-top md:block"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background))_0%,hsl(var(--background)/0.9)_32%,hsl(var(--background)/0.58)_58%,hsl(var(--background)/0.16)_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/36 via-transparent to-background/62" />
+         
         </div>
         <div className="hero-wash absolute inset-0 z-0" />
         <div className="relative z-10 mx-auto grid min-h-[calc(100vh-6rem)] w-full max-w-7xl items-center gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[0.86fr_1.14fr] lg:px-8">
