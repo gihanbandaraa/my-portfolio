@@ -1,3 +1,6 @@
+@import "../../tokens.css";
+@import "./portfolio.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -35,12 +38,13 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-weight: 500;
   }
 

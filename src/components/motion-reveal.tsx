@@ -22,8 +22,8 @@ type MotionRevealProps = {
 
 const revealPatterns = {
   rise: {
-    initial: { opacity: 0, y: 34, filter: "blur(8px)" },
-    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
   },
   fade: {
     initial: { opacity: 0, filter: "blur(6px)" },
@@ -67,11 +67,11 @@ export function MotionReveal({
       className={className}
       initial={reduceMotion ? false : reveal.initial}
       whileInView={reduceMotion ? undefined : reveal.animate}
-      viewport={{ once: false, amount: 0.18, margin: "0px 0px -8% 0px" }}
+      viewport={{ once: true, amount: 0.12, margin: "0px 0px -4% 0px" }}
       transition={{
-        duration: reduceMotion ? 0 : 0.62,
+        duration: reduceMotion ? 0 : 0.58,
         delay: reduceMotion ? 0 : delay,
-        ease: [0.2, 0.82, 0.18, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
     >
       {children}

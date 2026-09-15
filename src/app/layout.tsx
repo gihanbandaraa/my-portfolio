@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bangers, Inter, JetBrains_Mono, Permanent_Marker, Rajdhani } from "next/font/google";
+import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteTheme, themeCssVariables } from "@/lib/theme";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const street = Rajdhani({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-street", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const brush = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-brush", display: "swap" });
-const marker = Permanent_Marker({ subsets: ["latin"], weight: "400", variable: "--font-marker", display: "swap" });
+const inter = Manrope({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const display = Sora({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gihanbandara.com"),
@@ -47,10 +45,10 @@ export const metadata: Metadata = {
     siteName: "Gihan Bandara Portfolio",
     images: [
       {
-        url: "/portfolio/hero-gihan.png",
+        url: "/portfolio/hero-image.png",
         width: 1536,
         height: 2304,
-        alt: "Gihan Bandara portfolio artwork"
+        alt: "Portrait of Gihan Bandara"
       }
     ],
     type: "website",
@@ -60,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Gihan Bandara | Full Stack Software Developer",
     description: "Fast, scalable, beautiful web experiences by Gihan Bandara.",
-    images: ["/portfolio/hero-gihan.png"]
+    images: ["/portfolio/hero-image.png"]
   },
   robots: {
     index: true,
@@ -82,7 +80,7 @@ const structuredData = {
       "@id": "https://gihanbandara.com/#person",
       name: "Gihan Bandara",
       url: "https://gihanbandara.com",
-      image: "https://gihanbandara.com/portfolio/hero-gihan.png",
+      image: "https://gihanbandara.com/portfolio/hero-image.png",
       jobTitle: "Full Stack Software Developer",
       email: "mailto:hello@gihanbandara.com",
       address: {
@@ -116,7 +114,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${street.variable} ${mono.variable} ${brush.variable} ${marker.variable}`}
+        className={`${inter.variable} ${display.variable} ${mono.variable}`}
         style={themeCssVariables}
       >
         <script
