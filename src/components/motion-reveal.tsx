@@ -67,7 +67,7 @@ export function MotionReveal({
       className={className}
       initial={reduceMotion ? false : reveal.initial}
       whileInView={reduceMotion ? undefined : reveal.animate}
-      viewport={{ once: true, amount: 0.12, margin: "0px 0px -4% 0px" }}
+      viewport={{ once: false, amount: 0.1, margin: "0px 0px -3% 0px" }}
       transition={{
         duration: reduceMotion ? 0 : 0.58,
         delay: reduceMotion ? 0 : delay,

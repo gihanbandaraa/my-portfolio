@@ -1,33 +1,20 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Check, Download, MapPin, Menu } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, MapPin } from "lucide-react";
 import { HeroPaintTitle } from "@/components/hero-paint-title";
 import { MotionReveal } from "@/components/motion-reveal";
 import { AnimatedHeading } from "@/components/animated-heading";
 import { AnimatedNumber } from "@/components/animated-number";
+import { MobileNavigation } from "@/components/mobile-navigation";
 import {
   contact, contactChannels, education, pricingPackages,
   projects, socialLinks, stats, techStack, testimonials, timeline,
 } from "@/data/portfolio";
 
 export default function Home() {
-  const navigation = ["About", "Projects", "Experience", "Skills", "Pricing", "Contact"];
-
   return (
     <main className="portfolio-site" id="home">
       <header className="site-header">
-        <nav className="site-nav" aria-label="Primary navigation">
-          <a className="wordmark" href="#home" aria-label="Gihan Bandara home"><span>GB</span> Gihan Bandara</a>
-          <div className="desktop-nav">
-            {navigation.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
-          </div>
-          <a className="nav-resume" href={contact.resumeHref} target="_blank" rel="noreferrer">Résumé <Download aria-hidden="true" size={14} /></a>
-          <input className="mobile-nav-toggle" id="mobile-nav-toggle" type="checkbox" />
-          <label className="mobile-nav-trigger" htmlFor="mobile-nav-toggle" aria-label="Toggle navigation"><Menu aria-hidden="true" size={20} /></label>
-          <div className="mobile-nav-panel">
-            {navigation.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
-            <a href={contact.resumeHref} target="_blank" rel="noreferrer">Résumé</a>
-          </div>
-        </nav>
+        <MobileNavigation />
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
