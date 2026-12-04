@@ -146,7 +146,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <div><a className="wordmark" href="#home"><span>GB</span> Gihan Bandara</a><p>Full-stack software engineer<br />Badulla, Sri Lanka</p></div>
+        <div><a className="wordmark" href="#home" aria-label="Gihan Bandara home"><Image src="/icon.svg" alt="" width={36} height={36} /> Gihan Bandara</a><p>Full-stack software engineer<br />Badulla, Sri Lanka</p></div>
         <div className="footer-links">{socialLinks.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}</div><p>© 2026 Gihan Bandara</p>
       </footer>
     </main>

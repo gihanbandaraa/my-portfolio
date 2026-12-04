@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -34,7 +36,7 @@ export function MobileNavigation() {
 
   return (
     <nav className="site-nav" aria-label="Primary navigation" ref={navRef}>
-      <a className="wordmark" href="#home" aria-label="Gihan Bandara home" onClick={closeMenu}><span>GB</span> Gihan Bandara</a>
+      <a className="wordmark" href="#home" aria-label="Gihan Bandara home" onClick={closeMenu}><Image src="/icon.svg" alt="" width={36} height={36} /> Gihan Bandara</a>
       <div className="desktop-nav">
         {navigation.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
       </div>
