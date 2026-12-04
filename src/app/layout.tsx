@@ -30,12 +30,7 @@ export const metadata: Metadata = {
     canonical: "/"
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/favicon.png", type: "image/png" }
-    ],
-    shortcut: "/favicon.ico",
-    apple: "/apple-icon.png"
+    shortcut: "/icon.svg"
   },
   openGraph: {
     title: "Gihan Bandara | Full Stack Software Developer",

@@ -71,8 +71,11 @@ export default function Home() {
               </a>
               <div className="project-details">
                 <p className="project-category">{project.category}</p><h3>{project.name}</h3><p>{project.summary}</p>
-                <p className="project-impact">{project.impact}</p>
-                <ul className="tag-list" aria-label={`${project.name} technologies`}>{project.tech.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+                {project.tech.length > 0 && (
+                  <ul className="tag-list" aria-label={`${project.name} verified frontend technologies`}>
+                    {project.tech.map((technology) => <li key={technology}>{technology}</li>)}
+                  </ul>
+                )}
                 <a className="text-link" href={project.url} target="_blank" rel="noreferrer">Visit live project <ArrowUpRight aria-hidden="true" size={16} /></a>
               </div>
             </MotionReveal>
